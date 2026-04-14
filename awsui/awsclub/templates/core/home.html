@@ -1,0 +1,860 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Home | AWS Cloud Club{% endblock %}
+
+{% block content %}<!DOCTYPE html>
+<html lang="en" class="no-js">
+   
+    <head>
+    <meta charset="utf-8"/>
+    <title>AWS Cloud Club</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AWS Cloud Club - Learn and grow with AWS">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Hind:300,400,500,600,700" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'vendor/simple-line-icons/simple-line-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/swiper/css/swiper.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/layout.min.css' %}">
+
+    <link rel="shortcut icon" href="{% static 'favicon.icon' %}">
+</head>
+   
+  
+    <body id="body" data-spy="scroll" data-target=".header">
+
+          
+       
+        <div id="carousel-example-generic"
+     class="carousel slide"
+     data-ride="carousel"
+     data-interval="5000">
+
+    <!-- Indicators -->
+    <ol class="carousel-indicators">
+        <li data-target="#carousel-example-generic" data-slide-to="0" class="active"></li>
+        <li data-target="#carousel-example-generic" data-slide-to="1"></li>
+    </ol>
+
+    <!-- Slides -->
+    <div class="carousel-inner" role="listbox">
+
+        <!-- Slide 1 -->
+        <div class="item active">
+            <video class="img-responsive"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    style="width:100%; height:100%; object-fit:cover;">
+                <source src="{% static 'video/crousel1.mp4' %}" type="video/mp4">
+                    Your browser does not support the video tag.
+            </video>
+
+            <!-- <div class="container">
+                <div class="carousel-centered text-center">
+                    <h1 class="carousel-title">
+                        Learn • Build • Deploy on AWS
+                    </h1>
+                    <p class="color-white">
+                        Hands-on cloud workshops, real-world projects,<br>
+                        and industry-ready skills.
+                    </p>
+                    <a href="#events"
+                       class="btn-theme btn-theme-sm btn-white-brd text-uppercase">
+                        Explore Events
+                    </a>
+                </div>
+            </div> -->
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="item">
+            <video class="img-responsive"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    style="width:100%; height:100%; object-fit:cover;">
+                <source src="{% static 'video/crousel2.mp4' %}" type="video/mp4">
+                    Your browser does not support the video tag.
+            </video>
+
+            <!-- <div class="container">
+                <div class="carousel-centered text-center">
+                    <h1 class="carousel-title">
+                        AWS Cloud Club Community
+                    </h1>
+                    <p class="color-white">
+                        Connect with peers, mentors,<br>
+                        and AWS-certified professionals.
+                    </p>
+                    <a href="{% url 'team' 'aws' %}"
+                       class="btn-theme btn-theme-sm btn-white-brd text-uppercase">
+                        Meet the Team
+                    </a>
+                </div>
+            </div> -->
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <a class="left carousel-control"
+       href="#carousel-example-generic"
+       role="button"
+       data-slide="prev">
+        <span class="glyphicon glyphicon-chevron-left"></span>
+    </a>
+
+    <a class="right carousel-control"
+       href="#carousel-example-generic"
+       role="button"
+       data-slide="next">
+        <span class="glyphicon glyphicon-chevron-right"></span>
+    </a>
+
+</div>
+        <!--========== SLIDER ==========-->
+
+        <!--========== PAGE LAYOUT ==========-->
+        <!-- ==================== ABOUT ==================== -->
+<div id="about">
+
+    <!-- Top About Grid -->
+    <div class="content-lg container">
+
+        <div class="masonry-grid row">
+            <div class="masonry-grid-sizer col-xs-6 col-sm-6 col-md-1"></div>
+
+            <!-- Card 1 -->
+            <div class="masonry-grid-item col-xs-12 col-sm-6 col-md-4 sm-margin-b-30">
+                <div class="margin-b-40">
+                    <h2>Learn Cloud by Doing</h2>
+                    <p>
+                        AWS Cloud Club focuses on hands-on learning through real-world
+                        cloud labs, workshops, and guided projects.
+                    </p>
+                </div>
+                <img class="full-width img-responsive wow fadeInUp"
+                     src="{% static 'img/aws/awsposter1.jpg' %}"
+                     alt="Hands-on Learning"
+                     data-wow-duration=".3s"
+                     data-wow-delay=".2s">
+            </div>
+
+            <!-- Card 2 -->
+            <div class="masonry-grid-item col-xs-12 col-sm-6 col-md-4">
+                <div class="margin-b-40">
+                    <h2>Build Real Projects</h2>
+                    <p>
+                        Members work on AWS-based projects involving serverless, machine learning, and cloud security.
+                    </p>
+                </div>
+                <img class="full-width img-responsive wow fadeInUp"
+                     src="{% static 'img/aws/awsposter2.jpg' %}"
+                     alt="AWS Projects"
+                     data-wow-duration=".3s"
+                     data-wow-delay=".3s">
+            </div>
+
+            <!-- Card 3 -->
+            <style>
+    .card-content {
+        margin-top: 0;
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        
+    }
+    .card-image {
+        margin-top: 19px;
+    }
+</style>
+
+<div class="masonry-grid-item col-xs-12 col-sm-6 col-md-4">
+    <div class="card-content">
+        <h2>Grow with Community</h2>
+        <p>
+            Learn together, mentor juniors, collaborate with seniors,
+            and connect with industry professionals.
+        </p>
+    </div>
+
+    <img class="full-width img-responsive wow fadeInUp card-image"
+         src="{% static 'img/aws/awsposter3.jpg' %}"
+         alt="AWS Community"
+         data-wow-duration=".3s"
+         data-wow-delay=".4s">
+</div>
+        </div>
+
+    </div>
+    <!-- End Top About Grid -->
+
+
+    <!-- Why AWS Cloud Club -->
+    <div class="bg-color-sky-light">
+        <div class="content-lg container">
+
+            <div class="row">
+
+                <!-- Left Content -->
+                <div class="col-md-5 col-sm-5 md-margin-b-60">
+                    <div class="margin-t-40 margin-b-30">
+                        <h2>Why AWS Cloud Club?</h2>
+                        <p>
+                            AWS Cloud Club helps students bridge the gap between
+                            academic learning and industry requirements by focusing
+                            on cloud-native skills, certifications, and teamwork.
+                        </p>
+                    </div>
+                    <a href="{% url 'events' %}" class="btn-theme btn-theme-sm btn-white-brd">
+                        View Events
+                    </a>
+                </div>
+
+                <!-- Right Accordion -->
+                <div class="col-md-5 col-sm-7 col-md-offset-2">
+
+                    <div class="accordion">
+                        <div class="panel-group" id="accordion" role="tablist">
+
+                            <!-- Panel 1 -->
+                            <div class="panel panel-default">
+                                <div class="panel-heading" role="tab" id="headingOne">
+                                    <h4 class="panel-title">
+                                        <a class="panel-title-child"
+                                           data-toggle="collapse"
+                                           data-parent="#accordion"
+                                           href="#collapseOne"
+                                           aria-expanded="true">
+                                            Hands-on AWS Labs
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapseOne"
+                                     class="panel-collapse collapse in"
+                                     role="tabpanel">
+                                    <div class="panel-body">
+                                        Practical sessions on EC2, S3, IAM, Lambda,
+                                        CI/CD pipelines, and cloud architecture.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Panel 2 -->
+                            <div class="panel panel-default">
+                                <div class="panel-heading" role="tab" id="headingTwo">
+                                    <h4 class="panel-title">
+                                        <a class="collapsed panel-title-child"
+                                           data-toggle="collapse"
+                                           data-parent="#accordion"
+                                           href="#collapseTwo">
+                                            Certification Guidance
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapseTwo"
+                                     class="panel-collapse collapse"
+                                     role="tabpanel">
+                                    <div class="panel-body">
+                                        Roadmaps and resources for AWS Cloud Practitioner,
+                                        Solutions Architect, and other certifications.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Panel 3 -->
+                            <div class="panel panel-default">
+                                <div class="panel-heading" role="tab" id="headingThree">
+                                    <h4 class="panel-title">
+                                        <a class="collapsed panel-title-child"
+                                           data-toggle="collapse"
+                                           data-parent="#accordion"
+                                           href="#collapseThree">
+                                            Leadership & Teamwork
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapseThree"
+                                     class="panel-collapse collapse"
+                                     role="tabpanel">
+                                    <div class="panel-body">
+                                        Opportunities to lead events, manage teams,
+                                        and represent the club in inter-college
+                                        collaborations.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- End Accordion -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- ================= END ABOUT ================= -->
+<!-- ==================== TEAM CATEGORIES ==================== -->
+<div id="team">
+    <div class="bg-color-sky-light">
+        <div class="content-lg container">
+
+            <!-- Section Title -->
+            <div class="row margin-b-40">
+                <div class="col-sm-6">
+                    <h2>Our Team</h2>
+                    <p>
+                        Meet the dedicated members of the AWS Cloud Club who make everything possible.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Team Cards -->
+            <div class="row row-space-1">
+
+                <!-- TECH TEAM -->
+                <div class="col-sm-4 sm-margin-b-2">
+                    <div class="pricing">
+                        <div class="margin-b-30">
+                            <i class="pricing-icon icon-screen-tablet"></i>
+                            <h3>Tech Team</h3>
+                            <p>
+                                Responsible for cloud labs, projects, DevOps,
+                                and technical sessions.
+                            </p>
+                        </div>
+
+                        <ul class="list-unstyled pricing-list margin-b-50">
+                            <li class="pricing-list-item">AWS Projects</li>
+                            <li class="pricing-list-item">DevOps & Machine Learning</li>
+                            <li class="pricing-list-item">Website & Tech Support</li>
+                        </ul>
+
+                        <a href="{% url 'team' 'tech' %}"
+                           class="btn-theme btn-theme-sm btn-default-bg text-uppercase">
+                            View Members
+                        </a>
+                    </div>
+                </div>
+
+                <!-- AWS TEAM (CENTER / CORE TEAM) -->
+                <div class="col-sm-4 sm-margin-b-2">
+                    <div class="pricing pricing-active">
+                        <div class="margin-b-30">
+                            <i class="pricing-icon icon-badge"></i>
+                            <h3>AWS Team</h3>
+                            <p>
+                                Core leadership and official members of
+                                the AWS Cloud Club.
+                            </p>
+                        </div>
+
+                        <ul class="list-unstyled pricing-list margin-b-50">
+                            <li class="pricing-list-item">Club Leads</li>
+                            <li class="pricing-list-item">AWS Student Leaders</li>
+                            <li class="pricing-list-item">Faculty Coordinators</li>
+                        </ul>
+
+                        <a href="{% url 'team' 'aws' %}"
+                           class="btn-theme btn-theme-sm btn-default-bg text-uppercase">
+                            View Members
+                        </a>
+                    </div>
+                </div>
+
+                <!-- EVENT TEAM -->
+                <div class="col-sm-4">
+                    <div class="pricing">
+                        <div class="margin-b-30">
+                            <i class="pricing-icon icon-calendar"></i>
+                            <h3>Event & Operations Team</h3>
+                            <p>
+                                Handles event planning, promotions,
+                                speakers, and logistics.
+                            </p>
+                        </div>
+
+                        <ul class="list-unstyled pricing-list margin-b-50">
+                            <li class="pricing-list-item">Workshops & Meetups</li>
+                            <li class="pricing-list-item">PR & Marketing</li>
+                            <li class="pricing-list-item">Event Coordination</li>
+                        </ul>
+
+                        <a href="{% url 'team' 'event' %}"
+                           class="btn-theme btn-theme-sm btn-default-bg text-uppercase">
+                            View Members
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            <!-- End Row -->
+
+        </div>
+    </div>
+</div>
+<!-- ================= END TEAM CATEGORIES ================= -->
+        <!-- End Pricing -->
+
+        <!-- Work -->
+        <div id="work">
+            <div class="section-seperator">
+                <div class="content-md container">
+                    <div class="row margin-b-40">
+                        <div class="col-sm-6">
+                            <h2>Portfolio</h2>
+                            <p>Lorem ipsum dolor sit amet consectetur adipiscing elit sed tempor incididunt ut laboret dolore magna aliqua enim minim veniam exercitation</p>
+                        </div>
+                    </div>
+                    <!--// end row -->
+
+                    <!-- Masonry Grid -->
+                    <div class="masonry-grid row">
+
+
+                        <div class="masonry-grid-item col-xs-12 col-sm-6 col-md-4 md-margin-b-30">
+                            <!-- Work -->
+                            <div class="work work-popup-trigger">
+                                <div class="work-overlay">
+                                    <img class="full-width img-responsive" src="{% static 'img/aws/folio7.jpg' %}" alt="Portfolio Image">
+                                </div>
+                                <div class="work-popup-overlay">
+                                    <div class="work-popup-content">
+                                        <a href="javascript:void(0);" class="work-popup-close">Hide</a>
+                                        <div class="margin-b-30">
+                                            <h3 class="margin-b-5">Art Of Coding</h3>
+                                            <span>Clean &amp; Minimalistic Design</span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-8 work-popup-content-divider sm-margin-b-20">
+                                                <div class="margin-t-10 sm-margin-t-0">
+                                                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.</p>
+                                                    <ul class="list-inline work-popup-tag">
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Strategy,</a></li>
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Implementation,</a></li>
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Credentials</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="margin-t-10 sm-margin-t-0">
+                                                    <p class="margin-b-5"><strong>Project Manager:</strong> Boris Becker</p>
+                                                    <p class="margin-b-5"><strong>Executive:</strong> Heike Macatsch</p>
+                                                    <p class="margin-b-5"><strong>Architect:</strong> Oliver Pocher</p>
+                                                    <p class="margin-b-5"><strong>Client:</strong> FairTech</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Work -->
+                        </div>
+                        <div class="masonry-grid-item col-xs-12 col-sm-6 col-md-4 md-margin-b-30">
+                            <!-- Work -->
+                            <div class="work work-popup-trigger">
+                                <div class="work-overlay">
+                                    <img class="full-width img-responsive" src="{% static 'img/aws/folio5.jpg' %}" alt="Portfolio Image">
+                                </div>
+                                <div class="work-popup-overlay">
+                                    <div class="work-popup-content">
+                                        <a href="javascript:void(0);" class="work-popup-close">Hide</a>
+                                        <div class="margin-b-30">
+                                            <h3 class="margin-b-5">Art Of Coding</h3>
+                                            <span>Clean &amp; Minimalistic Design</span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-8 work-popup-content-divider sm-margin-b-20">
+                                                <div class="margin-t-10 sm-margin-t-0">
+                                                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.</p>
+                                                    <ul class="list-inline work-popup-tag">
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Strategy,</a></li>
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Implementation,</a></li>
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Credentials</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="margin-t-10 sm-margin-t-0">
+                                                    <p class="margin-b-5"><strong>Project Manager:</strong> Boris Becker</p>
+                                                    <p class="margin-b-5"><strong>Executive:</strong> Heike Macatsch</p>
+                                                    <p class="margin-b-5"><strong>Architect:</strong> Oliver Pocher</p>
+                                                    <p class="margin-b-5"><strong>Client:</strong> Keenthemes</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Work -->
+                        </div>
+                        <div class="masonry-grid-item col-xs-12 col-sm-6 col-md-4">
+                            <!-- Work -->
+                            <div class="work work-popup-trigger">
+                                <div class="work-overlay">
+                                    <img class="full-width img-responsive" src="{% static 'img/aws/folio3.jpg' %}" alt="Portfolio Image">
+                                </div>
+                                <div class="work-popup-overlay">
+                                    <div class="work-popup-content">
+                                        <a href="javascript:void(0);" class="work-popup-close">Hide</a>
+                                        <div class="margin-b-30">
+                                            <h3 class="margin-b-5">Art Of Coding</h3>
+                                            <span>Clean &amp; Minimalistic Design</span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-8 work-popup-content-divider sm-margin-b-20">
+                                                <div class="margin-t-10 sm-margin-t-0">
+                                                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.</p>
+                                                    <ul class="list-inline work-popup-tag">
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Strategy,</a></li>
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Implementation,</a></li>
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Credentials</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="margin-t-10 sm-margin-t-0">
+                                                    <p class="margin-b-5"><strong>Project Manager:</strong> Boris Becker</p>
+                                                    <p class="margin-b-5"><strong>Executive:</strong> Heike Macatsch</p>
+                                                    <p class="margin-b-5"><strong>Architect:</strong> Oliver Pocher</p>
+                                                    <p class="margin-b-5"><strong>Client:</strong> Keenthemes</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Work -->
+                        </div>
+						<div class="masonry-grid-sizer col-xs-6 col-sm-6 col-md-1"></div>
+						<div class="masonry-grid-item col-xs-12 col-sm-6 col-md-4 margin-b-30">
+                            <!-- Work -->
+                            <div class="work work-popup-trigger">
+                                <div class="work-overlay">
+                                    <img class="full-width img-responsive" src="{% static 'img/aws/folio4.jpg' %}" alt="Portfolio Image">
+                                </div>
+                                <div class="work-popup-overlay">
+                                    <div class="work-popup-content">
+                                        <a href="javascript:void(0);" class="work-popup-close">Hide</a>
+                                        <div class="margin-b-30">
+                                            <h3 class="margin-b-5">Art Of Coding</h3>
+                                            <span>Clean &amp; Minimalistic Design</span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-8 work-popup-content-divider sm-margin-b-20">
+                                                <div class="margin-t-10 sm-margin-t-0">
+                                                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.</p>
+                                                    <ul class="list-inline work-popup-tag">
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Strategy,</a></li>
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Implementation,</a></li>
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Credentials</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="margin-t-10 sm-margin-t-0">
+                                                    <p class="margin-b-5"><strong>Project Manager:</strong> Boris Becker</p>
+                                                    <p class="margin-b-5"><strong>Executive:</strong> Heike Macatsch</p>
+                                                    <p class="margin-b-5"><strong>Architect:</strong> Oliver Pocher</p>
+                                                    <p class="margin-b-5"><strong>Client:</strong> FairTech</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Work -->
+                        </div>
+                        <div class="masonry-grid-item col-xs-12 col-sm-6 col-md-8 margin-b-30">
+                            <!-- Work -->
+                            <div class="work work-popup-trigger">
+                                <div class="work-overlay">
+                                    <img class="full-width img-responsive" src="{% static 'img/aws/folio8.jpg' %}" alt="Portfolio Image">
+                                </div>
+                                <div class="work-popup-overlay">
+                                    <div class="work-popup-content">
+                                        <a href="javascript:void(0);" class="work-popup-close">Hide</a>
+                                        <div class="margin-b-30">
+                                            <h3 class="margin-b-5">Art Of Coding</h3>
+                                            <span>Clean &amp; Minimalistic Design</span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-8 work-popup-content-divider sm-margin-b-20">
+                                                <div class="margin-t-10 sm-margin-t-0">
+                                                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.</p>
+                                                    <ul class="list-inline work-popup-tag">
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Strategy,</a></li>
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Implementation,</a></li>
+                                                        <li class="work-popup-tag-item"><a class="work-popup-tag-link" href="#">Credentials</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="margin-t-10 sm-margin-t-0">
+                                                    <p class="margin-b-5"><strong>Project Manager:</strong> Boris Becker</p>
+                                                    <p class="margin-b-5"><strong>Executive:</strong> Heike Macatsch</p>
+                                                    <p class="margin-b-5"><strong>Architect:</strong> Oliver Pocher</p>
+                                                    <p class="margin-b-5"><strong>Client:</strong> FairTech</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Work -->
+                        </div>
+                    </div>
+                    <!-- End Masonry Grid -->
+                </div>
+            </div>
+            
+            {% load static %}
+
+<!-- ==================== PARTNERS / CLIENTS ==================== -->
+<div class="content-lg container">
+    
+    <div class="row margin-b-40">
+        <div class="col-sm-6">
+            <h2>Our Partners</h2>
+            <p>
+                Organizations and communities supporting the AWS Cloud Club.
+            </p>
+        </div>
+    </div>
+
+    <!-- Swiper Clients -->
+    <div class="swiper-slider swiper-clients">
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+                <img class="swiper-clients-img"
+                     src="{% static 'img/aws/amazonlogo.png' %}"
+                     alt="Partner Logo 1">
+            </div>
+
+            <div class="swiper-slide">
+                <img class="swiper-clients-img"
+                     src="{% static 'img/aws/amazonweblogo.png' %}"
+                     alt="Partner Logo 2">
+            </div>
+
+            <div class="swiper-slide">
+                <img class="swiper-clients-img"
+                     src="{% static 'img/aws/awslogop.png' %}"
+                     alt="Partner Logo 3">
+            </div>
+
+            <div class="swiper-slide">
+                <img class="swiper-clients-img"
+                     src="{% static 'img/aws/awsclublogop.png' %}"
+                     alt="Partner Logo 4">
+            </div>
+
+            <div class="swiper-slide">
+                <img class="swiper-clients-img"
+                     src="{% static 'img/aws/collegelogo.png' %}"
+                     alt="Partner Logo 5">
+            </div>
+        </div>
+    </div>
+    <!-- End Swiper Clients -->
+
+</div>
+<!-- ================= END PARTNERS ================= -->
+        </div>
+        <!-- End Work -->
+
+        <!-- Services -->
+        <!-- Upcoming Events -->
+<!-- Upcoming Events (DYNAMIC) -->
+<div id="events">
+    <div class="bg-color-sky-light" data-auto-height="true">
+        <div class="content-lg container">
+
+            <!-- Section Heading -->
+            <div class="row margin-b-40">
+                <div class="col-sm-6">
+                    <h2>Upcoming Events</h2>
+                    <p>
+                        Hands-on workshops, expert talks, and cloud learning sessions
+                        organized by the AWS Cloud Club.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Events Grid -->
+            <div class="row row-space-1">
+
+                {% for event in events %}
+                <div class="col-sm-4 sm-margin-b-30">
+                    <div class="service" data-height="height">
+
+                        <div class="service-element">
+                            <i class="service-icon icon-calendar"></i>
+                        </div>
+
+                        <div class="service-info">
+                            <h3>{{ event.title }}</h3>
+
+                            <p class="margin-b-5">
+                                📅 {{ event.date }} <br>
+                                📍 {{ event.location }} <br>
+                                🪑 Seats Left: {{ event.seats_left }}
+                            </p>
+
+                            <p>
+                                {{ event.description|truncatewords:18 }}
+                            </p>
+                        </div>
+
+                        <a href="{% url 'event_register' event.id %}"
+                           class="btn-theme btn-theme-sm btn-default-bg text-uppercase"
+                           style="margin-top:10px;">
+                            Register
+                        </a>
+
+                    </div>
+                </div>
+                {% empty %}
+                    <div class="col-sm-12 text-center">
+                        <p>No upcoming events right now.</p>
+                    </div>
+                {% endfor %}
+
+            </div>
+            <!-- End Events Grid -->
+
+        </div>
+    </div>
+</div>
+<!-- End Upcoming Events -->
+        <!-- End Service -->
+            
+        <!-- Contact -->
+        <div id="contact">
+            <!-- Contact List -->
+            <div class="section-seperator">
+                <div class="content-lg container">
+                    <div class="row">
+                        <!-- Contact List -->
+                        <div class="col-sm-4 sm-margin-b-50">
+                            <h3><a href="http://ft-seo.ch/">Vaibhav Kumar Sahu</a> <span class="text-uppercase margin-l-20">Cloud Caption</span></h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipiscing elit sed tempor incdidunt ut laboret dolor magna ut consequat siad esqudiat dolor</p>
+                            <ul class="list-unstyled contact-list">
+                                <li><i class="margin-r-10 color-base icon-call-out"></i> +91 6267 685 410</li>
+                                <li><i class="margin-r-10 color-base icon-envelope"></i> S25MCAG0003@bennett.edu.in</li>
+                            </ul>
+                        </div>
+                        <!-- End Contact List -->
+
+                        <!-- Contact List -->
+                        <div class="col-sm-4 sm-margin-b-50">
+                            <h3><a href="http://ft-seo.ch/">Priyanshu Singh</a> <span class="text-uppercase margin-l-20">Vice President</span></h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipiscing elit sed tempor incdidunt ut laboret dolor magna ut consequat siad esqudiat dolor</p>
+                            <ul class="list-unstyled contact-list">
+                                <li><i class="margin-r-10 color-base icon-call-out"></i> +91 81265 10445</li>
+                                <li><i class="margin-r-10 color-base icon-envelope"></i> S25MTCG0010@bennett.edu.in</li>
+                            </ul>
+                        </div>
+                        <!-- End Contact List -->
+
+                        <!-- Contact List -->
+                        <div class="col-sm-4 sm-margin-b-50">
+                            <h3><a href="http://ft-seo.ch/">Diya Jindal</a> <span class="text-uppercase margin-l-20">Tech Director</span></h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipiscing elit sed tempor incdidunt ut laboret dolor magna ut consequat siad esqudiat dolor</p>
+                            <ul class="list-unstyled contact-list">
+                                <li><i class="margin-r-10 color-base icon-call-out"></i> +91 83685 18723</li>
+                                <li><i class="margin-r-10 color-base icon-envelope"></i> S25MCAG0129@bennett.edu.in</li>
+                            </ul>
+                        </div>
+                        <!-- End Contact List -->
+                    </div>
+                    <!--// end row -->
+                </div>
+            </div>
+            <!-- End Contact List -->
+            
+            <!-- Google Map -->
+            <div class="map height-300">
+    <iframe
+        src="https://www.google.com/maps?q=Plot+Nos+8,+11,+TechZone+2,+Greater+Noida,+Uttar+Pradesh+201310&output=embed"
+        width="100%"
+        height="100%"
+        frameborder="0"
+        style="border:0"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+        <!-- End Contact -->
+        <!--========== END PAGE LAYOUT ==========-->
+
+
+
+        <!-- Back To Top -->
+        <!-- Back To Top -->
+<a href="javascript:void(0);" class="js-back-to-top back-to-top">Top</a>
+
+<!-- ==================== JAVASCRIPTS ==================== -->
+<!-- Load JS at bottom for performance -->
+
+<!-- CORE PLUGINS -->
+<script src="{% static 'vendor/jquery.min.js' %}"></script>
+<script src="{% static 'vendor/jquery-migrate.min.js' %}"></script>
+<script src="{% static 'vendor/bootstrap/js/bootstrap.min.js' %}"></script>
+
+<!-- PAGE LEVEL PLUGINS -->
+<script src="{% static 'vendor/jquery.easing.js' %}"></script>
+<script src="{% static 'vendor/jquery.back-to-top.js' %}"></script>
+<script src="{% static 'vendor/jquery.smooth-scroll.js' %}"></script>
+<script src="{% static 'vendor/jquery.wow.min.js' %}"></script>
+<script src="{% static 'vendor/swiper/js/swiper.jquery.min.js' %}"></script>
+<script src="{% static 'vendor/masonry/jquery.masonry.pkgd.min.js' %}"></script>
+<script src="{% static 'vendor/masonry/imagesloaded.pkgd.min.js' %}"></script>
+
+<!-- PAGE LEVEL SCRIPTS -->
+<script src="{% static 'js/layout.min.js' %}"></script>
+<script src="{% static 'js/components/wow.min.js' %}"></script>
+<script src="{% static 'js/components/swiper.min.js' %}"></script>
+<script src="{% static 'js/components/masonry.min.js' %}"></script>
+
+
+<script>
+    new WOW().init();
+</script>
+<script>
+$('.carousel').on('slide.bs.carousel', function () {
+    $(this).find('video').each(function () {
+        this.pause();
+    });
+});
+
+$('.carousel').on('slid.bs.carousel', function () {
+    $(this).find('.active video').each(function () {
+        this.play();
+    });
+});
+</script>
+
+    </body>
+    <!-- END BODY -->
+</html>
+{% endblock %}

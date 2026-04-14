@@ -1,0 +1,65 @@
+{% extends "core/base.html" %}
+
+{% block title %}Create Account | AWS Cloud Club{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:420px; margin-top:110px;">
+
+    <div class="text-center margin-b-30">
+        <h2>Create Account</h2>
+        <p style="color:#777;">Join the AWS Cloud Club community</p>
+    </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div class="form-group">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+            {% if form.username.errors %}
+                <small class="text-danger">{{ form.username.errors|striptags }}</small>
+            {% endif %}
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            {% if form.email.errors %}
+                <small class="text-danger">{{ form.email.errors|striptags }}</small>
+            {% endif %}
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            {{ form.password1.label_tag }}
+            {{ form.password1 }}
+            {% if form.password1.errors %}
+                <small class="text-danger">{{ form.password1.errors|striptags }}</small>
+            {% endif %}
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+            {{ form.password2.label_tag }}
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+                <small class="text-danger">{{ form.password2.errors|striptags }}</small>
+            {% endif %}
+        </div>
+
+        <button type="submit"
+                class="btn btn-success btn-block text-uppercase"
+                style="margin-top:20px;">
+            Create Account
+        </button>
+    </form>
+
+    <p class="text-center margin-t-20">
+        Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+
+</div>
+{% endblock %}

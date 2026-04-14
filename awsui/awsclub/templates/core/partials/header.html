@@ -1,0 +1,213 @@
+{% load static %}
+
+<style>
+/* ================= NAVBAR CORE FIX ================= */
+.navbar-nav > li {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+/* Remove background from avatar toggle completely */
+.profile-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    height: 50px;
+    padding: 0 14px;    
+
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Kill bootstrap focus / active background */
+.profile-toggle:focus,
+.profile-toggle:hover,
+.profile-toggle:active {
+    background: transparent !important;
+}
+
+/* Avatar image */
+.navbar-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #13b1ff;
+}
+
+/* ================= DROPDOWN FIX ================= */
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);   /* push dropdown below avatar */
+    right: 0;
+
+    min-width: 200px;
+    padding: 8px 0;
+
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+
+    z-index: 9999;
+}
+
+/* Dropdown items */
+.profile-dropdown > li > a,
+.profile-dropdown > li > form > button {
+    width: 100%;
+    padding: 10px 18px;
+
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+
+    background: none;
+    border: none;
+    text-align: left;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    cursor: pointer;
+}
+
+/* Hover */
+.profile-dropdown > li > a:hover,
+.profile-dropdown > li > form > button:hover {
+    background: rgba(19, 177, 255, 0.12);
+    color: #13b1ff;
+}
+
+/* Divider */
+.profile-dropdown .divider {
+    margin: 6px 0;
+    background-color: rgba(0,0,0,0.1);
+}
+
+/* Reset form spacing */
+.logout-form {
+    margin: 0;
+}
+
+/* Smooth dropdown animation */
+.dropdown-menu {
+    animation: dropdownFade 0.18s ease;
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<header class="header navbar-fixed-top">
+    <nav class="navbar" role="navigation">
+        <div class="container">
+
+            <!-- Mobile Toggle -->
+            <button type="button"
+                    class="navbar-toggle"
+                    data-toggle="collapse"
+                    data-target=".nav-collapse">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="toggle-icon"></span>
+            </button>
+
+            <!-- LOGOS -->
+            <div class="logo">
+                <a class="logo-wrap"
+                   href="{% url 'home' %}"
+                   style="display:flex; align-items:center; gap:12px;">
+                    <img src="{% static 'img/aws/collegelogo.png' %}"
+                         style="height:42px;border-radius:6px;">
+                    <img src="{% static 'img/aws/awslogo1.png' %}"
+                         style="height:42px;border-radius:6px;">
+                </a>
+            </div>
+
+            <!-- NAV -->
+            <div class="collapse navbar-collapse nav-collapse">
+                <ul class="nav navbar-nav navbar-nav-right">
+
+                    <li><a class="nav-item-child" href="{% url 'home' %}">Home</a></li>
+                    <li><a class="nav-item-child" href="{% url 'events' %}">Events</a></li>
+                    <li><a class="nav-item-child" href="{% url 'team' 'aws' %}">Team</a></li>
+                    <li><a class="nav-item-child" href="#about">About Us</a></li>
+                    <li><a class="nav-item-child" href="#contact">Contact</a></li>
+
+                    {% if user.is_authenticated %}
+
+                        {% if user.is_staff %}
+                        <li>
+                            <a class="nav-item-child" href="/admin/">Admin</a>
+                        </li>
+                        {% endif %}
+
+                        <!-- 👤 AVATAR DROPDOWN -->
+                        <li class="dropdown">
+                            <a href="#"
+                               class="dropdown-toggle nav-item-child profile-toggle"
+                               data-toggle="dropdown"
+                               role="button"
+                               aria-haspopup="true"
+                               aria-expanded="false">
+
+                                <img src="{% if user.profile.profile_image %}
+                                             {{ user.profile.profile_image.url }}
+                                         {% else %}
+                                             {% static 'img/default-avatar.png' %}
+                                         {% endif %}"
+                                     class="navbar-avatar"
+                                     alt="Profile">
+
+                                <span class="caret"></span>
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-right profile-dropdown">
+                                <li>
+                                    <a href="{% url 'profile' %}">👤 My Profile</a>
+                                </li>
+
+                                <li>
+                                    <a href="{% url 'profile' %}#events">📅 My Events</a>
+                                </li>
+
+                                <li class="divider"></li>
+
+                                <li>
+                                    <form method="post"
+                                          action="{% url 'logout' %}"
+                                          class="logout-form">
+                                        {% csrf_token %}
+                                        <button type="submit">🚪 Logout</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+
+                    {% else %}
+                        <li>
+                            <a class="nav-item-child" href="{% url 'login' %}">
+                                Login
+                            </a>
+                        </li>
+                    {% endif %}
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

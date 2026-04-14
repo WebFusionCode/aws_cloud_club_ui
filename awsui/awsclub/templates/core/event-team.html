@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Team | AWS Cloud Club</title>
+
+    <!-- Main site CSS -->
+    <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+
+    <style>
+ body {
+            background: #f4f6f8;
+        }
+
+        .team-container {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .team-title {
+            margin-bottom: 40px;
+        }
+
+        /* Grid */
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            gap: 110px;
+            flex-wrap: wrap;
+        }
+
+        /* Card */
+        .flip-card {
+            width: 260px;
+            height: 400px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            backface-visibility: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+        }
+
+        /* Front */
+        .flip-card-front {
+            background: #ffffff;
+            padding: 15px;
+            color: white;
+        }
+
+        .flip-card-front img {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .flip-card-front h3 {
+            margin: 15px 0 5px;
+            font-size: 20px;
+            color:black
+        }
+
+        .flip-card-front p {
+            color: #e100ff;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Back */
+        .flip-card-back {
+            background: #ffffff;
+            color: #000000;
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-size: 16px;
+            font-style: italic;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container team-container">
+
+    <div class="team-title">
+        <h1>AWS Cloud Club – Event & Operations Team</h1>
+        <p>Team managing events, logistics, and promotions</p>
+    </div>
+
+    <!-- Batch Selector -->
+    <div style="margin-bottom:50px;">
+        <label for="batchSelect" style="font-weight:600; margin-right:10px;">
+            Select Batch:
+        </label>
+
+        <select id="batchSelect" onchange="filterBatch()"
+            style="padding:10px 15px; border-radius:8px; border:1px solid #d1d5db;">
+            <option value="2026">2026 (Current)</option>
+            <option value="2025">2025 (Alumni)</option>
+        </select>
+    </div>
+
+    <!-- TEAM GRID -->
+    <div class="team-grid">
+
+        {% for member in members %}
+        <div class="flip-card" data-batch="{{ member.batch }}">
+            <div class="flip-card-inner">
+
+                <!-- FRONT -->
+                <div class="flip-card-front">
+                    {% if member.image %}
+                        <img src="{{ member.image.url }}" alt="{{ member.name }}">
+                    {% else %}
+                        <img src="{% static 'img/default-user.png' %}" alt="Member">
+                    {% endif %}
+
+                    <h3>{{ member.name }}</h3>
+                    <p>{{ member.role }}</p>
+                </div>
+
+                <!-- BACK -->
+                <div class="flip-card-back">
+                    “{{ member.quote }}”
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+            <p>No event team members available.</p>
+        {% endfor %}
+
+    </div>
+</div>
+
+<script>
+function filterBatch() {
+    const selectedBatch = document.getElementById("batchSelect").value;
+    const cards = document.querySelectorAll(".flip-card");
+
+    cards.forEach(card => {
+        card.style.display =
+            card.dataset.batch === selectedBatch ? "block" : "none";
+    });
+}
+
+window.onload = filterBatch;
+</script>
+
+</body>
+</html>

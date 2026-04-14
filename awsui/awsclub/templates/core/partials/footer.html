@@ -1,0 +1,100 @@
+{% load static %}
+<!-- Footer Links -->
+    <div class="section-seperator">
+        <div class="content-md container">
+            <div class="row">
+
+                <!-- Quick Links -->
+                <div class="col-sm-3 sm-margin-b-30">
+                    <h4 class="color-white">Quick Links</h4>
+                    <ul class="list-unstyled footer-list">
+                        <li class="footer-list-item"><a href="#body">Home</a></li>
+                        <li class="footer-list-item"><a href="#team">Our Team</a></li>
+                        <li class="footer-list-item"><a href="#events">Events</a></li>
+                        <li class="footer-list-item"><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Teams -->
+                <div class="col-sm-3 sm-margin-b-30">
+                    <h4 class="color-white">Teams</h4>
+                    <ul class="list-unstyled footer-list">
+                        <li class="footer-list-item"><a href="{% url 'team' 'aws' %}">AWS Team</a></li>
+                        <li class="footer-list-item"><a href="{% url 'team' 'tech' %}">Tech Team</a></li>
+                        <li class="footer-list-item"><a href="{% url 'team' 'event' %}">Event Team</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div class="col-sm-3 sm-margin-b-30">
+                    <h4 class="color-white">Connect With Us</h4>
+                    <ul class="list-unstyled footer-list">
+                        <li class="footer-list-item"><a href="https://www.linkedin.com/company/aws-club-bennett-university/" target="_blank">LinkedIn</a></li>
+                        <li class="footer-list-item"><a href="https://www.instagram.com/awsclub.bu/" target="_blank">Instagram</a></li>
+                        <li class="footer-list-item"><a href="#" target="_blank">Twitter (X)</a></li>
+                        <li class="footer-list-item"><a href="#" target="_blank">YouTube</a></li>
+                    </ul>
+                </div>
+
+                <!-- About -->
+                <div class="col-sm-3">
+                    <h4 class="color-white">AWS Cloud Club</h4>
+                    <p class="color-white-opacity">
+                        A student-led community focused on cloud computing, DevOps,
+                        machine learning, and real-world AWS projects.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- End Footer Links -->
+
+    <!-- Copyright -->
+    <div class="content container">
+    <div class="row" style="display:flex; align-items:center;">
+
+        <div class="content container">
+    <div class="row" style="display:flex; align-items:center;">
+
+        <!-- LEFT: LOGOS -->
+        <div class="col-xs-6" style="display:flex; align-items:center; gap:16px;">
+
+            <!-- College Logo -->
+            <img src="{% static 'img/aws/collegelogo.png' %}"
+                 alt="College Logo"
+                 style="
+                    max-height: 38px;
+                    width: auto;
+                    object-fit: contain;
+                    border-radius: 4px;
+                 ">
+
+            <!-- AWS Cloud Club Logo -->
+            <img src="{% static 'img/aws/awslogo1.png' %}"
+                 alt="AWS Cloud Club Logo"
+                 style="
+                    max-height: 38px;
+                    width: auto;
+                    object-fit: contain;
+                    border-radius: 6px;
+                 ">
+        </div>
+
+        <!-- RIGHT: COPYRIGHT -->
+        <div class="col-xs-6 text-right">
+            <p class="margin-b-0 color-white-opacity"
+                style="font-size:13px; line-height:1.6;">
+                © 2026 <strong>AWS Cloud Club</strong><br>
+                Developed by <strong>Harsh Singh</strong> | Managed by the AWS Cloud Tech Team
+            </p>
+        </div>
+
+    </div>
+</div>
+
+    </div>
+</div>
+
+</footer>
+<!-- ================= END FOOTER ================= -->

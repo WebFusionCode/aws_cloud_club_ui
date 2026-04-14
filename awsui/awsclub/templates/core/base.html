@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}AWS Cloud Club{% endblock %}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AWS Cloud Club - Learn and grow with AWS">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Hind:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="{% static 'vendor/simple-line-icons/simple-line-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/swiper/css/swiper.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/layout.min.css' %}">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}">
+</head>
+
+<body id="body" data-spy="scroll" data-target=".header">
+
+    <!-- Header -->
+    {% include "core/partials/header.html" %}
+
+    <!-- Page Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    {% include "core/partials/footer.html" %}
+
+    <!-- Back To Top -->
+    <a href="javascript:void(0);" class="js-back-to-top back-to-top">Top</a>
+
+    <!-- Core JS -->
+    <script src="{% static 'vendor/jquery.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-migrate.min.js' %}"></script>
+    <script src="{% static 'vendor/bootstrap/js/bootstrap.min.js' %}"></script>
+
+    <!-- Plugins -->
+    <script src="{% static 'vendor/jquery.easing.js' %}"></script>
+    <script src="{% static 'vendor/jquery.back-to-top.js' %}"></script>
+    <script src="{% static 'vendor/jquery.smooth-scroll.js' %}"></script>
+    <script src="{% static 'vendor/jquery.wow.min.js' %}"></script>
+    <script src="{% static 'vendor/swiper/js/swiper.jquery.min.js' %}"></script>
+    <script src="{% static 'vendor/masonry/jquery.masonry.pkgd.min.js' %}"></script>
+    <script src="{% static 'vendor/masonry/imagesloaded.pkgd.min.js' %}"></script>
+
+    <!-- Theme JS -->
+    <script src="{% static 'js/layout.min.js' %}"></script>
+    <script src="{% static 'js/components/wow.min.js' %}"></script>
+    <script src="{% static 'js/components/swiper.min.js' %}"></script>
+    <script src="{% static 'js/components/masonry.min.js' %}"></script>
+
+    <script>
+        new WOW().init();
+    </script>
+
+    <script>
+$(document).ready(function () {
+    $('.dropdown-toggle').dropdown();
+});
+</script>
+
+</body>
+</html>

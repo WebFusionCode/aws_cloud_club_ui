@@ -1,0 +1,113 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Events | AWS Cloud Club{% endblock %}
+
+{% block content %}
+<div class="content-lg container">
+
+    <!-- ================= FLASH MESSAGES ================= -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert 
+                {% if message.tags == 'success' %}alert-success
+                {% elif message.tags == 'warning' %}alert-warning
+                {% elif message.tags == 'error' %}alert-danger
+                {% else %}alert-info
+                {% endif %}
+                text-center margin-b-30">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- ================= PAGE HEADING ================= -->
+    <div class="row margin-b-40 text-center">
+        <h2>Upcoming Events</h2>
+        <p>Hands-on workshops, talks, and cloud sessions</p>
+    </div>
+
+    <!-- ================= EVENTS GRID ================= -->
+    <div class="row row-space-2">
+
+        {% for event in events %}
+        <div class="col-sm-4 sm-margin-b-30">
+            <div class="service">
+
+                <!-- Event Image -->
+                {% if event.image %}
+                    <img src="{{ event.image.url }}"
+                         class="img-responsive margin-b-20"
+                         alt="{{ event.title }}">
+                {% endif %}
+
+                <!-- Event Title -->
+                <h3>{{ event.title }}</h3>
+
+                <!-- Event Meta -->
+                <p>
+                    📅 {{ event.date }} <br>
+                    📍 {{ event.location }} <br>
+                    🎟 Capacity: {{ event.capacity }} <br>
+                    🪑 Seats Left: {{ event.seats_left }}
+                </p>
+
+                <!-- ================= SEAT FILL PROGRESS ================= -->
+                <div class="margin-b-15">
+                    <small>
+                        {{ event.seats_filled_percentage }}% filled
+                        ({{ event.seats_filled }}/{{ event.capacity }})
+                    </small>
+
+                    <div class="progress" style="height:8px;">
+                        <div class="progress-bar
+                            {% if event.seats_filled_percentage < 50 %}
+                                progress-bar-success
+                            {% elif event.seats_filled_percentage < 80 %}
+                                progress-bar-warning
+                            {% else %}
+                                progress-bar-danger
+                            {% endif %}"
+                             role="progressbar"
+                             style="width: {{ event.seats_filled_percentage }}%;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <p>{{ event.description|truncatewords:20 }}</p>
+
+                <!-- ================= REGISTER LOGIC ================= -->
+
+                {% if not event.is_registration_open %}
+                    <button class="btn-theme btn-theme-sm btn-danger" disabled>
+                        Registration Closed
+                    </button>
+
+                {% elif user.is_authenticated and event.id in registered_event_ids %}
+                    <button class="btn-theme btn-theme-sm btn-success" disabled>
+                        Already Registered ✔
+                    </button>
+
+                {% elif not user.is_authenticated %}
+                    <a href="{% url 'login' %}?next={% url 'event_register' event.id %}"
+                       class="btn-theme btn-theme-sm btn-warning text-uppercase">
+                        Login to Register
+                    </a>
+
+                {% else %}
+                    <a href="{% url 'event_register' event.id %}"
+                       class="btn-theme btn-theme-sm btn-default-bg text-uppercase">
+                        Register
+                    </a>
+                {% endif %}
+
+            </div>
+        </div>
+        {% empty %}
+            <p class="text-center">No events available.</p>
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock %}
